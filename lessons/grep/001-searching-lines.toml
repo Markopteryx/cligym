@@ -1,0 +1,38 @@
+id = "grep-001-searching-lines"
+title = "Searching lines"
+summary = "Use grep to print lines that match a pattern."
+body = """
+`grep PATTERN FILE` searches line by line and prints every matching line.
+
+Useful flags:
+
+- `-i` ignores case, so `error` matches `ERROR`.
+- `-n` adds line numbers.
+- `-v` inverts the match and prints lines that do not match.
+
+The lesson files include a server log and a config file so you can try exact, case-insensitive, and numbered searches.
+"""
+
+[[examples]]
+command = "grep ERROR server.log"
+explanation = "Print log lines containing ERROR."
+
+[[examples]]
+command = "grep -i error server.log"
+explanation = "Find error regardless of case."
+
+[[examples]]
+command = "grep -n timeout server.log"
+explanation = "Show matching line numbers."
+
+[[examples]]
+command = "grep -v INFO server.log"
+explanation = "Print every line that is not an INFO line."
+
+[[fixtures]]
+path = "server.log"
+content = "INFO booted\nWARN disk almost full\nERROR failed to bind port\nINFO retrying\nerror timeout reached\nINFO shutdown\n"
+
+[[fixtures]]
+path = "app.conf"
+content = "host=localhost\nport=8080\nlog_level=info\n"

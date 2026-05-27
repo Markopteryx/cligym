@@ -15,8 +15,12 @@ pub struct Sandbox {
 
 impl Sandbox {
     pub fn create(challenge: &Challenge) -> Result<Self, SandboxError> {
+        Self::create_from_fixtures(&challenge.fixtures)
+    }
+
+    pub fn create_from_fixtures(fixtures: &[Fixture]) -> Result<Self, SandboxError> {
         let tempdir = tempfile::tempdir().map_err(SandboxError::CreateTempDir)?;
-        for fixture in &challenge.fixtures {
+        for fixture in fixtures {
             materialize_fixture(tempdir.path(), fixture)?;
         }
 

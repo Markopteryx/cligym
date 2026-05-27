@@ -1,0 +1,42 @@
+id = "rg-001-ripgrep-basics"
+title = "Ripgrep basics"
+summary = "Use rg to search recursively through files."
+body = """
+`rg PATTERN` searches the current directory recursively and prints matching lines with file names.
+
+Useful flags:
+
+- `-i` ignores case.
+- `-n` shows line numbers.
+- `--glob` limits which paths are searched.
+
+The lesson directory has source, logs, and notes so recursive search has more than one place to look.
+"""
+
+[[examples]]
+command = "rg error"
+explanation = "Search every file below the current directory for error."
+
+[[examples]]
+command = "rg -i error"
+explanation = "Match ERROR and error."
+
+[[examples]]
+command = "rg -n timeout logs"
+explanation = "Search only the logs directory and include line numbers."
+
+[[examples]]
+command = "rg --glob '*.rs' TODO"
+explanation = "Search Rust files only."
+
+[[fixtures]]
+path = "src/main.rs"
+content = "fn main() {\n    // TODO: wire up logging\n    println!(\"ready\");\n}\n"
+
+[[fixtures]]
+path = "logs/server.log"
+content = "INFO booted\nERROR failed to bind port\nerror timeout reached\n"
+
+[[fixtures]]
+path = "notes/ops.txt"
+content = "Check timeout settings before deploy.\n"

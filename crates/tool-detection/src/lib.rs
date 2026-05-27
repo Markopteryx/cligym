@@ -8,7 +8,7 @@ use std::{
 
 use anyhow::Result;
 
-use challenge::LoadedChallenge;
+use challenge::{LoadedChallenge, LoadedLesson};
 
 const KNOWN_TOOLS: &[&str] = &["ls", "eza", "grep", "rg"];
 
@@ -45,6 +45,13 @@ impl ShellConfig {
             ["-ic", command]
         } else {
             ["-c", command]
+        }
+    }
+
+    pub fn non_interactive(&self) -> Self {
+        Self {
+            program: self.program.clone(),
+            interactive: false,
         }
     }
 
@@ -170,6 +177,16 @@ pub fn filter_challenges(
     selection: &ChallengeSuiteSelection,
 ) -> Vec<LoadedChallenge> {
     challenges
+        .into_iter()
+        .filter(|loaded| selection.enabled_tools.contains(&loaded.tool))
+        .collect()
+}
+
+pub fn filter_lessons(
+    lessons: Vec<LoadedLesson>,
+    selection: &ChallengeSuiteSelection,
+) -> Vec<LoadedLesson> {
+    lessons
         .into_iter()
         .filter(|loaded| selection.enabled_tools.contains(&loaded.tool))
         .collect()

@@ -12,3 +12,6 @@ challenge = { path = "../challenge" }
 engine = { path = "../engine" }
 progress = { path = "../progress" }
 tool-detection = { path = "../tool-detection" }
+
+[dev-dependencies]
+tempfile.workspace = true

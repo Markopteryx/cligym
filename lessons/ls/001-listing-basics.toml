@@ -1,0 +1,44 @@
+id = "ls-001-listing-basics"
+title = "Listing basics"
+summary = "Use ls to see what is in the current directory."
+body = """
+`ls` prints the visible entries in a directory. Add flags to change what you see:
+
+- `-a` includes hidden entries whose names start with a dot.
+- `-l` switches to a long listing with permissions, owner, size, and time.
+- `-h` makes sizes easier to read when it is used with `-l`.
+
+The practice directory for this lesson contains a few files, one hidden file, and a nested src directory.
+"""
+
+[[examples]]
+command = "ls"
+explanation = "List visible files and directories."
+
+[[examples]]
+command = "ls -a"
+explanation = "Include .env along with the visible entries."
+
+[[examples]]
+command = "ls -lh"
+explanation = "Show a long listing with human-readable sizes."
+
+[[examples]]
+command = "ls -lh src"
+explanation = "Inspect the contents of the src directory."
+
+[[fixtures]]
+path = "README.md"
+content = "# Demo project\n\nA small fixture for learning ls.\n"
+
+[[fixtures]]
+path = ".env"
+content = "CLIGYM_LESSON=1\n"
+
+[[fixtures]]
+path = "src/main.rs"
+content = "fn main() {\n    println!(\"hello\");\n}\n"
+
+[[fixtures]]
+path = "data/report.csv"
+content = "name,total\nalpha,10\nbeta,20\n"

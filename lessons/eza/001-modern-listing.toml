@@ -1,0 +1,46 @@
+id = "eza-001-modern-listing"
+title = "Modern listing"
+summary = "Use eza as an ls-compatible directory listing tool."
+body = """
+`eza` lists directory entries like `ls`, with modern defaults and extra display options.
+
+Useful flags:
+
+- `-a` includes hidden entries.
+- `-l` switches to a long listing.
+- `-h` makes sizes human-readable when used with `-l`.
+
+The lesson directory mirrors the ls lesson so the same ideas transfer directly.
+"""
+
+[[examples]]
+command = "eza"
+explanation = "List visible entries."
+
+[[examples]]
+command = "eza -a"
+explanation = "Include hidden entries."
+
+[[examples]]
+command = "eza -lh"
+explanation = "Show a long listing with readable sizes."
+
+[[examples]]
+command = "eza -lh src"
+explanation = "Inspect the src directory."
+
+[[fixtures]]
+path = "README.md"
+content = "# Demo project\n\nA small fixture for learning eza.\n"
+
+[[fixtures]]
+path = ".env"
+content = "CLIGYM_LESSON=1\n"
+
+[[fixtures]]
+path = "src/main.rs"
+content = "fn main() {\n    println!(\"hello\");\n}\n"
+
+[[fixtures]]
+path = "data/report.csv"
+content = "name,total\nalpha,10\nbeta,20\n"
