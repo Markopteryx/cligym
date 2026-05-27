@@ -1,0 +1,169 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+anyhow = "1.0.102"
+crossterm = "0.29.0"
+directories = "6.0.0"
+ratatui = "0.30.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+similar = "3.1.1"
+tempfile = "3.27.0"
+thiserror = "2.0.18"
+tokio = { version = "1.52.3", features = [
+    "rt-multi-thread",
+    "macros",
+    "process",
+    "time",
+    "signal",
+    "sync",
+] }
+toml = "1.1.2"
+
+[workspace.lints.rust]
+# Forbid unsafe code throughout the crate.
+unsafe_code = "forbid"
+# Require unsafe operations inside unsafe functions to be marked explicitly.
+unsafe_op_in_unsafe_fn = "forbid"
+# Forbid identifiers that become keywords in Rust 2024.
+keyword_idents_2024 = "forbid"
+# Forbid non-ASCII identifiers for source consistency and easier review.
+non_ascii_idents = "forbid"
+# Forbid non-local definitions, which can make generated impls hard to track.
+non_local_definitions = "forbid"
+# Warn when a negative literal could be parsed ambiguously.
+ambiguous_negative_literals = "warn"
+# Warn when public items are missing documentation.
+missing_docs = "warn"
+# Warn when public items cannot be named from downstream code.
+unnameable_types = "warn"
+# Warn when public items are unreachable and can be made private.
+unreachable_pub = "warn"
+# Warn when public types do not implement Debug.
+missing_debug_implementations = "warn"
+# Warn when path lifetimes are hidden and should be written explicitly.
+elided_lifetimes_in_paths = "warn"
+# Warn when lifetime parameters are redundant.
+redundant_lifetimes = "warn"
+# Warn when lifetime parameters are unused.
+unused_lifetimes = "warn"
+# Warn when imports can be simplified or removed.
+redundant_imports = "warn"
+# Warn when import braces are unnecessary.
+unused_import_braces = "warn"
+# Warn when qualified paths include unnecessary qualifiers.
+unused_qualifications = "warn"
+# Warn when macro rules are defined but unused.
+unused_macro_rules = "warn"
+# Warn when numeric casts have no effect.
+trivial_numeric_casts = "warn"
+
+[workspace.lints.clippy]
+# Enable Clippy's cargo-focused lints, but let specific overrides win.
+cargo = { level = "warn", priority = -1 }
+# Enable Clippy's complexity lints, but let specific overrides win.
+complexity = { level = "warn", priority = -1 }
+# Enable Clippy's correctness lints, but let specific overrides win.
+correctness = { level = "warn", priority = -1 }
+# Enable Clippy's pedantic lints, but let specific overrides win.
+pedantic = { level = "warn", priority = -1 }
+# Enable Clippy's performance lints, but let specific overrides win.
+perf = { level = "warn", priority = -1 }
+# Enable Clippy's style lints, but let specific overrides win.
+style = { level = "warn", priority = -1 }
+# Enable Clippy's suspicious-code lints, but let specific overrides win.
+suspicious = { level = "warn", priority = -1 }
+# Allow broad functions where clearer call sites beat forced parameter objects.
+too_many_arguments = "allow"
+# Warn when allow attributes do not explain why the lint is allowed.
+allow_attributes_without_reason = "warn"
+# Warn when code asserts directly on Result state helpers.
+assertions_on_result_states = "warn"
+# Warn when assertions omit a helpful failure message.
+missing_assert_message = "warn"
+# Warn when should_panic tests do not specify the expected panic.
+should_panic_without_expect = "warn"
+# Warn when pointer casts use an underscore target.
+as_pointer_underscore = "warn"
+# Warn when a cast may truncate data.
+cast_possible_truncation = "warn"
+# Warn when a cast may wrap around.
+cast_possible_wrap = "warn"
+# Warn when any function pointer is cast to a numeric type.
+fn_to_numeric_cast_any = "warn"
+# Warn when a collection is written but never read.
+collection_is_never_read = "warn"
+# Warn when cloning reference-counted pointers without spelling out intent.
+clone_on_ref_ptr = "warn"
+# Warn on dbg! calls left in source.
+dbg_macro = "warn"
+# Warn on debug assertions that call mutable code.
+debug_assert_with_mut_call = "warn"
+# Warn on infinite loops that likely need clearer intent.
+infinite_loop = "warn"
+# Warn on TODO markers in committed source.
+todo = "warn"
+# Warn when documentation markdown is likely malformed.
+doc_markdown = "warn"
+# Warn when Drop implementations are empty.
+empty_drop = "warn"
+# Warn when unsafe blocks lack documentation.
+undocumented_unsafe_blocks = "warn"
+# Warn when safety comments are unnecessary.
+unnecessary_safety_comment = "warn"
+# Warn when safety docs are unnecessary.
+unnecessary_safety_doc = "warn"
+# Warn when enum variants use empty braces.
+empty_enum_variants_with_brackets = "warn"
+# Warn when structs use empty braces.
+empty_structs_with_brackets = "warn"
+# Warn when semicolons are outside block expressions.
+semicolon_outside_block = "warn"
+# Warn when semicolons follow expressions returning unit.
+semicolon_if_nothing_returned = "warn"
+# Warn when literal suffixes are not separated consistently.
+unseparated_literal_suffix = "warn"
+# Warn when Default can be called through the trait directly.
+default_trait_access = "warn"
+# Warn when slicing is used only to dereference.
+deref_by_slicing = "warn"
+# Warn when if/else constructs can use then_some more clearly.
+if_then_some_else_none = "warn"
+# Warn when map_err ignores the original error.
+map_err_ignore = "warn"
+# Warn when function type parameter order is inconsistent.
+mismatching_type_param_order = "warn"
+# Warn when repeated conditions call the same function.
+same_functions_in_if_condition = "warn"
+# Warn when implicit clones hide allocation or reference-counting costs.
+implicit_clone = "warn"
+# Warn when patterns name fields that are not needed.
+unneeded_field_pattern = "warn"
+# Warn when Self would be clearer than repeating a type name.
+use_self = "warn"
+# Warn when identifiers use disallowed Unicode scripts.
+disallowed_script_idents = "warn"
+# Warn when function parameter names differ across trait declarations and impls.
+renamed_function_params = "warn"
+# Warn when large arrays are allocated on the stack.
+large_stack_arrays = "warn"
+# Warn when type annotations are redundant.
+redundant_type_annotations = "warn"
+# Warn when Debug implementations omit fields.
+missing_fields_in_debug = "warn"
+# Warn when Result::ok is called and then ignored.
+unused_result_ok = "warn"
+# Warn when common package metadata is missing.
+cargo_common_metadata = "warn"
+# Warn when feature names are phrased negatively.
+negative_feature_names = "warn"
+# Warn when feature names repeat dependency names unnecessarily.
+redundant_feature_names = "warn"
+# Warn when dependencies use wildcard versions.
+wildcard_dependencies = "warn"

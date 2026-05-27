@@ -1,0 +1,9 @@
+[package]
+name = "verify"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+similar.workspace = true
+thiserror.workspace = true

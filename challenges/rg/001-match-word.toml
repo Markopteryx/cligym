@@ -1,0 +1,12 @@
+id = "rg-001-match-word"
+title = "Match word"
+difficulty = "easy"
+prompt = "Use ripgrep to print the line in server.log that contains ERROR."
+
+[[fixtures]]
+path = "server.log"
+content = "INFO booted\nWARN disk almost full\nERROR failed to bind port\nINFO shutdown\n"
+
+[verify]
+kind = "output_equals"
+expected = "ERROR failed to bind port\n"

@@ -1,0 +1,24 @@
+id = "eza-003-directories-only"
+title = "Directories only"
+difficulty = "hard"
+prompt = "Use eza, or your ls alias if it points to eza, to list only the top-level directories one per line."
+
+[[fixtures]]
+path = "Cargo.toml"
+content = "[package]\nname = \"fixture\"\n"
+
+[[fixtures]]
+path = "bin/run.sh"
+content = "#!/bin/sh\n"
+
+[[fixtures]]
+path = "docs/guide.md"
+content = "# Guide\n"
+
+[[fixtures]]
+path = "src/main.rs"
+content = "fn main() {}\n"
+
+[verify]
+kind = "output_equals"
+expected = "bin\ndocs\nsrc\n"

@@ -1,0 +1,20 @@
+id = "eza-002-hidden-entries"
+title = "Hidden entries"
+difficulty = "medium"
+prompt = "Use eza, or your ls alias if it points to eza, to list all top-level entries including hidden ones, one per line."
+
+[[fixtures]]
+path = ".env"
+content = "CLIGYM=1\n"
+
+[[fixtures]]
+path = "README.md"
+content = "# Fixture\n"
+
+[[fixtures]]
+path = "src/main.rs"
+content = "fn main() {}\n"
+
+[verify]
+kind = "output_equals"
+expected = ".env\nREADME.md\nsrc\n"

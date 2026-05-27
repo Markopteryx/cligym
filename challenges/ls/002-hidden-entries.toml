@@ -1,0 +1,20 @@
+id = "ls-002-hidden-entries"
+title = "Hidden entries"
+difficulty = "medium"
+prompt = "List all top-level entries, including hidden ones, but do not include the current or parent directory entries."
+
+[[fixtures]]
+path = ".env"
+content = "CLIGYM=1\n"
+
+[[fixtures]]
+path = "README.md"
+content = "# Fixture\n"
+
+[[fixtures]]
+path = "src/main.rs"
+content = "fn main() {}\n"
+
+[verify]
+kind = "output_equals"
+expected = ".env\nREADME.md\nsrc\n"

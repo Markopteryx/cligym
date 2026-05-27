@@ -1,0 +1,20 @@
+id = "rg-003-line-numbers"
+title = "Line numbers"
+difficulty = "hard"
+prompt = "Use ripgrep to search the files in src for TODO and include both filenames and line numbers in the output."
+
+[[fixtures]]
+path = "src/app.txt"
+content = "wire parser\nTODO handle errors\nship it\n"
+
+[[fixtures]]
+path = "src/lib.txt"
+content = "TODO split modules\nkeep tests small\n"
+
+[[fixtures]]
+path = "src/readme.txt"
+content = "nothing pending here\n"
+
+[verify]
+kind = "output_equals"
+expected = "src/app.txt:2:TODO handle errors\nsrc/lib.txt:1:TODO split modules\n"

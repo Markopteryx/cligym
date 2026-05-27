@@ -1,0 +1,12 @@
+[package]
+name = "cligym"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+challenge = { path = "../challenge" }
+progress = { path = "../progress" }
+tool-detection = { path = "../tool-detection" }
+tui = { path = "../tui" }

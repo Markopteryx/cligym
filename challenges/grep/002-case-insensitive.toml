@@ -1,0 +1,12 @@
+id = "grep-002-case-insensitive"
+title = "Case insensitive"
+difficulty = "medium"
+prompt = "Print every line in notes.txt that mentions rust, regardless of case."
+
+[[fixtures]]
+path = "notes.txt"
+content = "Rust ownership\nshell pipelines\npassing tests\nRUST tooling\n"
+
+[verify]
+kind = "output_equals"
+expected = "Rust ownership\nRUST tooling\n"

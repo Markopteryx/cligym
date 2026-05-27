@@ -1,0 +1,15 @@
+[package]
+name = "engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+challenge = { path = "../challenge" }
+sandbox = { path = "../sandbox" }
+tool-detection = { path = "../tool-detection" }
+verify = { path = "../verify" }
+
+[dev-dependencies]
+tempfile.workspace = true

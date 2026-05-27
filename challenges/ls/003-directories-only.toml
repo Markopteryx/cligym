@@ -1,0 +1,24 @@
+id = "ls-003-directories-only"
+title = "Directories only"
+difficulty = "hard"
+prompt = "List only the top-level directories, keeping the trailing slash on each directory name."
+
+[[fixtures]]
+path = "Cargo.toml"
+content = "[package]\nname = \"fixture\"\n"
+
+[[fixtures]]
+path = "bin/run.sh"
+content = "#!/bin/sh\n"
+
+[[fixtures]]
+path = "docs/guide.md"
+content = "# Guide\n"
+
+[[fixtures]]
+path = "src/main.rs"
+content = "fn main() {}\n"
+
+[verify]
+kind = "output_equals"
+expected = "bin/\ndocs/\nsrc/\n"

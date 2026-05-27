@@ -1,0 +1,16 @@
+id = "eza-001-basic-list"
+title = "Basic list"
+difficulty = "easy"
+prompt = "Use eza, or your ls alias if it points to eza, to list the files in the current directory one per line."
+
+[[fixtures]]
+path = "alpha.txt"
+content = "alpha\n"
+
+[[fixtures]]
+path = "beta.txt"
+content = "beta\n"
+
+[verify]
+kind = "output_equals"
+expected = "alpha.txt\nbeta.txt\n"

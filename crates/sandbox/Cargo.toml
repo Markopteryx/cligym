@@ -1,0 +1,12 @@
+[package]
+name = "sandbox"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tempfile.workspace = true
+thiserror.workspace = true
+challenge = { path = "../challenge" }
+
+[dev-dependencies]
+verify = { path = "../verify" }

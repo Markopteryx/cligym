@@ -1,0 +1,8 @@
+[package]
+name = "tool-detection"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+challenge = { path = "../challenge" }
